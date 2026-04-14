@@ -1,0 +1,59 @@
+{
+  "theme": "light",
+  "archetype": "4",
+  "archetype_name": "Swiss & High-Contrast",
+  "primary_font": "Chivo",
+  "secondary_font": "IBM Plex Sans",
+  "colors": {
+    "background": "bg-zinc-50",
+    "surface": "bg-white",
+    "text_primary": "text-zinc-900",
+    "text_secondary": "text-zinc-500",
+    "border": "border-zinc-200",
+    "doordash_brand": "#EB1700",
+    "ubereats_brand": "#06C167",
+    "neutral_accent": "#18181B"
+  },
+  "layout": {
+    "spacing_system": "Tight and functional, using gap-4 and gap-6 for control room bento grid.",
+    "container": "w-full max-w-[1600px] mx-auto p-4 md:p-8",
+    "grid_structure": "MODE B: THE CONTROL ROOM GRID. Base grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Summary metrics span 1 col, main charts span 2 cols."
+  },
+  "typography": {
+    "h1": "text-3xl md:text-4xl font-black tracking-tight",
+    "h2": "text-xl md:text-2xl font-bold tracking-tight",
+    "h3": "text-lg font-semibold tracking-tight",
+    "body": "text-sm text-zinc-600 leading-relaxed",
+    "metric_value": "text-4xl md:text-5xl font-black tracking-tighter",
+    "overline": "text-xs font-bold uppercase tracking-[0.2em] text-zinc-500"
+  },
+  "components": {
+    "cards": "Flat solid background, 1px border border-zinc-200, no shadow. Slight lift on hover. Padding p-6.",
+    "charts": "Recharts wrapped in Shadcn chart components. Clean grids, clear legends.",
+    "tables": "Shadcn Table component. Left-aligned, tight padding, striped rows for high data density.",
+    "badges": "Square corners, solid background for brand tags (red for DoorDash, emerald for UberEats)."
+  },
+  "images": [
+    {
+      "category": "header_background",
+      "url": "https://images.unsplash.com/photo-1625950019503-cae6a7825762?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHxkYWxsYXMlMjBza3lsaW5lfGVufDB8fHx8MTc3NjIwNTk3OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Dallas skyline at night",
+      "usage_instructions": "Use as a very subtle, low-opacity background (e.g., bg-black/10 with backdrop-blur) behind the main dashboard header or location summary card."
+    }
+  ],
+  "testing": {
+    "rules": "All interactive elements, chart containers, and summary cards MUST have data-testid attributes (e.g., data-testid='metric-card-users')."
+  },
+  "instructions_to_main_agent": [
+    "Use Recharts via Shadcn's chart wrapper for all visualizations.",
+    "Generate realistic mock data for DoorDash and UberEats usage specifically in Dallas-Fort Worth (DFW) zip codes/cities (e.g., Dallas, Fort Worth, Arlington, Plano, Irving).",
+    "Include a Line chart for 'Trends over time' comparing both services over the last 6 months.",
+    "Include a Bar chart for 'Spending patterns' by age group.",
+    "Include a Pie or Donut chart for 'User Market Share' between the two platforms.",
+    "Implement an interactive data table at the bottom showing raw records (User ID, Age Group, City, Service, Monthly Spend, Total Orders).",
+    "Ensure color contrast: Use #EB1700 (Red) for DoorDash and #06C167 (Green) for UberEats consistently across all charts.",
+    "Use 'Chivo' for headings and metrics, 'IBM Plex Sans' for body text. Add them via Google Fonts.",
+    "IMPORTANT: Write React code using standard .js or .jsx extensions, NOT .tsx. Provide PropTypes if needed, but do not use TypeScript annotations.",
+    "Follow 'Control Room' grid: Top row with 4 summary metric cards, middle rows for charts spanning 2 cols each, bottom row for full-width data table."
+  ]
+}
