@@ -1,4 +1,3 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
 const COLORS = { DoorDash: "#EB1700", "Uber Eats": "#06C167" };
@@ -7,12 +6,12 @@ const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
     const d = payload[0];
     return (
-      <div className="bg-white border border-zinc-200 rounded-md px-3 py-2 shadow-sm">
-        <p className="text-xs font-semibold font-body" style={{ color: d.payload.fill }}>
+      <div className="bg-[#252423] rounded-sm px-3 py-2 shadow-lg border-0">
+        <p className="text-[11px] font-semibold" style={{ color: d.payload.fill }}>
           {d.name}
         </p>
-        <p className="text-sm font-bold font-heading text-zinc-900">{d.value.toLocaleString()} users</p>
-        <p className="text-xs text-zinc-500">{d.payload.percent}% share</p>
+        <p className="text-sm font-bold text-white">{d.value.toLocaleString()} users</p>
+        <p className="text-[10px] text-[#A19F9D]">{d.payload.percent}% market share</p>
       </div>
     );
   }
@@ -39,26 +38,19 @@ export default function MarketShareChart({ summary }) {
   ];
 
   return (
-    <Card className="chart-container border border-zinc-200 shadow-none bg-white" data-testid="market-share-chart">
-      <CardHeader className="pb-2">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 font-body">
-          Platform Distribution
-        </p>
-        <CardTitle className="font-heading text-xl font-bold tracking-tight text-zinc-900">
-          Market Share
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="h-[280px]">
+    <div className="pbi-visual" data-testid="market-share-chart">
+      <div className="pbi-visual-header">Market Share — Platform Distribution</div>
+      <div className="pbi-visual-body">
+        <div className="h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={data}
                 cx="50%"
-                cy="50%"
-                innerRadius={60}
-                outerRadius={100}
-                paddingAngle={3}
+                cy="45%"
+                innerRadius={55}
+                outerRadius={90}
+                paddingAngle={2}
                 dataKey="value"
                 strokeWidth={0}
               >
@@ -69,15 +61,17 @@ export default function MarketShareChart({ summary }) {
               <Tooltip content={<CustomTooltip />} />
               <Legend
                 verticalAlign="bottom"
-                height={36}
+                height={32}
+                iconType="square"
+                iconSize={10}
                 formatter={(value) => (
-                  <span className="text-xs font-semibold font-body text-zinc-600">{value}</span>
+                  <span className="text-[11px] font-semibold text-[#605E5C]">{value}</span>
                 )}
               />
             </PieChart>
           </ResponsiveContainer>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

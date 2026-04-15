@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,10 +6,11 @@
 
 body {
     margin: 0;
-    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #fafafa;
+    background-color: #F2F2F2;
+    overflow: hidden;
 }
 
 code {
@@ -18,31 +19,43 @@ code {
 
 @layer base {
     :root {
-        --background: 0 0% 98%;
-        --foreground: 240 10% 4%;
+        --background: 0 0% 95%;
+        --foreground: 0 0% 13%;
         --card: 0 0% 100%;
-        --card-foreground: 240 10% 4%;
+        --card-foreground: 0 0% 13%;
         --popover: 0 0% 100%;
-        --popover-foreground: 240 10% 4%;
-        --primary: 240 6% 10%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 240 5% 96%;
-        --secondary-foreground: 240 6% 10%;
-        --muted: 240 5% 96%;
-        --muted-foreground: 240 4% 46%;
-        --accent: 240 5% 96%;
-        --accent-foreground: 240 6% 10%;
+        --popover-foreground: 0 0% 13%;
+        --primary: 44 89% 51%;
+        --primary-foreground: 0 0% 13%;
+        --secondary: 0 0% 95%;
+        --secondary-foreground: 0 0% 13%;
+        --muted: 0 0% 95%;
+        --muted-foreground: 0 0% 40%;
+        --accent: 0 0% 95%;
+        --accent-foreground: 0 0% 13%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 98%;
-        --border: 240 6% 90%;
-        --input: 240 6% 90%;
-        --ring: 240 6% 10%;
-        --chart-1: 0 90% 46%;
+        --border: 0 0% 88%;
+        --input: 0 0% 88%;
+        --ring: 44 89% 51%;
+        --chart-1: 213 100% 55%;
         --chart-2: 152 69% 38%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
+        --chart-3: 24 77% 56%;
+        --chart-4: 288 100% 24%;
+        --chart-5: 330 86% 57%;
+        --radius: 0px;
+
+        --pbi-sidebar: #252423;
+        --pbi-sidebar-hover: #3B3A39;
+        --pbi-canvas: #F2F2F2;
+        --pbi-yellow: #F2C811;
+        --pbi-blue: #118DFF;
+        --pbi-dark-blue: #12239E;
+        --pbi-header: #000000;
+        --pbi-card: #FFFFFF;
+        --pbi-text: #252423;
+        --pbi-text-secondary: #605E5C;
+        --pbi-border: #E1DFDD;
         --doordash: #EB1700;
         --ubereats: #06C167;
     }
@@ -62,71 +75,24 @@ code {
         display: contents !important;
     }
     [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
+        margin-left: inherit; margin-right: inherit;
+        margin-top: inherit; margin-bottom: inherit;
+        padding-left: inherit; padding-right: inherit;
+        padding-top: inherit; padding-bottom: inherit;
+        column-gap: inherit; row-gap: inherit; gap: inherit;
+        border-left-width: inherit; border-right-width: inherit;
+        border-top-width: inherit; border-bottom-width: inherit;
+        border-left-style: inherit; border-right-style: inherit;
+        border-top-style: inherit; border-bottom-style: inherit;
+        border-left-color: inherit; border-right-color: inherit;
+        border-top-color: inherit; border-bottom-color: inherit;
     }
 }
 
-.font-heading {
-    font-family: 'Chivo', sans-serif;
-}
+/* Custom scrollbar - Power BI style */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F2F2F2; }
+::-webkit-scrollbar-thumb { background: #C8C6C4; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #A19F9D; }
 
-.font-body {
-    font-family: 'IBM Plex Sans', sans-serif;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-::-webkit-scrollbar-track {
-    background: #f4f4f5;
-}
-::-webkit-scrollbar-thumb {
-    background: #d4d4d8;
-    border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #a1a1aa;
-}
-
-/* Recharts tooltip */
-.recharts-tooltip-wrapper {
-    outline: none !important;
-}
-
-.animate-fade-in {
-    animation: fadeIn 0.4s ease-out forwards;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.stagger-1 { animation-delay: 0.05s; }
-.stagger-2 { animation-delay: 0.1s; }
-.stagger-3 { animation-delay: 0.15s; }
-.stagger-4 { animation-delay: 0.2s; }
+.recharts-tooltip-wrapper { outline: none !important; }

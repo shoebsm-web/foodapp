@@ -1,16 +1,15 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white border border-zinc-200 rounded-md px-3 py-2 shadow-sm">
-        <p className="text-xs font-bold font-body text-zinc-700 mb-1">Age: {label}</p>
+      <div className="bg-[#252423] rounded-sm px-3 py-2 shadow-lg border-0">
+        <p className="text-[11px] font-semibold text-white mb-1">Age: {label}</p>
         {payload.map((p, i) => (
           <div key={i} className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: p.color }} />
-            <span className="text-xs font-body text-zinc-600">{p.name}:</span>
-            <span className="text-xs font-bold font-heading">${p.value.toFixed(0)}</span>
+            <span className="w-2 h-2" style={{ backgroundColor: p.color }} />
+            <span className="text-[10px] text-[#A19F9D]">{p.name}:</span>
+            <span className="text-[11px] font-bold text-white">${p.value.toFixed(0)}</span>
           </div>
         ))}
       </div>
@@ -29,46 +28,41 @@ export default function SpendingByAgeChart({ data }) {
   }));
 
   return (
-    <Card className="chart-container border border-zinc-200 shadow-none bg-white" data-testid="spending-age-chart">
-      <CardHeader className="pb-2">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 font-body">
-          Average Monthly Spend
-        </p>
-        <CardTitle className="font-heading text-xl font-bold tracking-tight text-zinc-900">
-          Spending by Age Group
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="h-[280px]">
+    <div className="pbi-visual" data-testid="spending-age-chart">
+      <div className="pbi-visual-header">Average Monthly Spend by Age Group</div>
+      <div className="pbi-visual-body">
+        <div className="h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} barGap={2} barSize={18}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" vertical={false} />
+            <BarChart data={chartData} barGap={1} barSize={16}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#E1DFDD" vertical={false} />
               <XAxis
                 dataKey="age_group"
-                tick={{ fontSize: 11, fill: "#71717a", fontFamily: "IBM Plex Sans" }}
-                axisLine={{ stroke: "#e4e4e7" }}
+                tick={{ fontSize: 10, fill: "#605E5C" }}
+                axisLine={{ stroke: "#E1DFDD" }}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "#71717a", fontFamily: "IBM Plex Sans" }}
+                tick={{ fontSize: 10, fill: "#605E5C" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v) => `$${v}`}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
               <Legend
                 verticalAlign="bottom"
-                height={36}
+                height={28}
+                iconType="square"
+                iconSize={10}
                 formatter={(value) => (
-                  <span className="text-xs font-semibold font-body text-zinc-600">{value}</span>
+                  <span className="text-[11px] font-semibold text-[#605E5C]">{value}</span>
                 )}
               />
-              <Bar dataKey="DoorDash" fill="#EB1700" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="Uber Eats" fill="#06C167" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="DoorDash" fill="#EB1700" radius={0} />
+              <Bar dataKey="Uber Eats" fill="#06C167" radius={0} />
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
