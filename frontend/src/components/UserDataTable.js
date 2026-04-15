@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ChevronLeft, ChevronRight, Users } from "lucide-react";
@@ -11,33 +11,48 @@ export default function UserDataTable({ serviceFilter, ageFilter, cityFilter }) 
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const prevFilters = useRef({ serviceFilter, ageFilter, cityFilter });
 
-  const fetchUsers = useCallback(async () => {
-    setLoading(true);
-    try {
-      const params = { page, page_size: 20 };
-      if (serviceFilter && serviceFilter !== "all") params.service = serviceFilter;
-      if (ageFilter && ageFilter !== "all") params.age_group = ageFilter;
-      if (cityFilter && cityFilter !== "all") params.city = cityFilter;
-
-      const res = await axios.get(`${API}/users`, { params });
-      setUsers(res.data.users);
-      setTotal(res.data.total);
-      setTotalPages(res.data.total_pages);
-    } catch (err) {
-      console.error("Failed to fetch users:", err);
-    } finally {
-      setLoading(false);
+  useEffect(() => {
+    // Reset page to 1 when any filter changes
+    const filtersChanged =
+      prevFilters.current.serviceFilter !== serviceFilter ||
+      prevFilters.current.ageFilter !== ageFilter ||
+      prevFilters.current.cityFilter !== cityFilter;
+    
+    prevFilters.current = { serviceFilter, ageFilter, cityFilter };
+    
+    const currentPage = filtersChanged ? 1 : page;
+    if (filtersChanged && page !== 1) {
+      setPage(1);
+      return; // useEffect will re-run when page changes to 1
     }
-  }, [page, serviceFilter, ageFilter, cityFilter]);
 
-  useEffect(() => {
+    let cancelled = false;
+    const fetchUsers = async () => {
+      setLoading(true);
+      try {
+        const params = { page: currentPage, page_size: 20 };
+        if (serviceFilter && serviceFilter !== "all") params.service = serviceFilter;
+        if (ageFilter && ageFilter !== "all") params.age_group = ageFilter;
+        if (cityFilter && cityFilter !== "all") params.city = cityFilter;
+
+        const res = await axios.get(`${API}/users`, { params });
+        if (!cancelled) {
+          setUsers(res.data.users);
+          setTotal(res.data.total);
+          setTotalPages(res.data.total_pages);
+        }
+      } catch (err) {
+        console.error("Failed to fetch users:", err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
     fetchUsers();
-  }, [fetchUsers]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [serviceFilter, ageFilter, cityFilter]);
+    return () => { cancelled = true; };
+  }, [page, serviceFilter, ageFilter, cityFilter]);
 
   return (
     <div className="pbi-visual" data-testid="user-data-table">
